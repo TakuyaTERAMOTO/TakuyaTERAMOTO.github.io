@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ヒントカード</title>
+
+  <!-- LaTeX形式の数式を表示するためのMathJax -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 32px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      color: #222222;
+      font-family: Arial, "Noto Sans JP", sans-serif;
+    }
+
+    h1 {
+      margin: 0 0 28px;
+      font-size: clamp(2rem, 5vw, 3rem);
+      text-align: center;
+    }
+
+    .card-scene {
+      width: min(900px, 92vw);
+      height: min(560px, 65vh);
+      min-height: 360px;
+      perspective: 1400px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.65s ease;
+    }
+
+    .card-scene.is-flipped .card {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(24px, 5vw, 64px);
+      border-radius: 28px;
+      border: 3px solid #e2b900;
+      background: #ffdf45;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.13);
+      text-align: center;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .card-front {
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card-front .main-text {
+      font-size: clamp(2.5rem, 8vw, 5.5rem);
+      font-weight: 800;
+    }
+
+    .card-front .sub-text {
+      font-size: clamp(1.1rem, 3vw, 1.6rem);
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background: #fff3b0;
+      border-color: #e2b900;
+      overflow-y: auto;
+    }
+
+    .hint-content {
+      width: 100%;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .hint-content mjx-container {
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .tap-note {
+      margin-top: 22px;
+      color: #666666;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 24px 12px;
+      }
+
+      .card-scene {
+        width: 94vw;
+        height: 62vh;
+        min-height: 340px;
+      }
+
+      .card-face {
+        border-radius: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>ヒントカード</h1>
+
+  <div class="card-scene" id="hintCard" role="button"
+       tabindex="0" aria-label="タップしてヒントを表示">
+    <div class="card">
+      <section class="card-face card-front">
+        <div class="main-text">HINT</div>
+        <div class="sub-text">タップしてヒントを表示</div>
+      </section>
+
+      <section class="card-face card-back">
+        <div class="hint-content">
+          <!-- ここにヒントを書く。数式は $...$ または $$...$$ で囲む。 -->
+          ここにヒントを入力してください。
+          <br><br>
+          例：インライン数式は $a^2+b^2=c^2$、
+          <br>
+          独立した数式は $$E=mc^2$$ のように書けます。
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <p class="tap-note">カードをもう一度タップすると表に戻ります</p>
+
+  <script>
+    const cardScene = document.getElementById('hintCard');
+
+    function flipCard() {
+      cardScene.classList.toggle('is-flipped');
+    }
+
+    cardScene.addEventListener('click', flipCard);
+    cardScene.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        flipCard();
+      }
+    });
+  </script>
+</body>
+</html>
