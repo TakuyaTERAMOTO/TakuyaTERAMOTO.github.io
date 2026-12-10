@@ -145,7 +145,35 @@
   </style>
 </head>
 <body>
-  <h1>ヒントカード</h1>
+  <h1>ヒントカード①</h1>
+
+  <div class="card-scene" id="hintCard" role="button"
+       tabindex="0" aria-label="タップしてヒントを表示">
+    <div class="card">
+      <section class="card-face card-front">
+        <div class="main-text">HINT</div>
+        <div class="sub-text">タップしてヒントを表示</div>
+      </section>
+
+      <section class="card-face card-back">
+        <div class="hint-content">
+          <!-- ここにヒントを書く。数式は $...$ または $$...$$ で囲む。 -->
+          $$
+          \begin{array}{rcccl}
+            & x&+&y &= 8\\
+          +)& x&-&y &= 2\\
+          \hline
+            & & & &=
+          \end{array}
+          $$
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <p class="tap-note">カードをもう一度タップすると表に戻ります</p>
+  
+  <h1>ヒントカード②</h1>
 
   <div class="card-scene" id="hintCard" role="button"
        tabindex="0" aria-label="タップしてヒントを表示">
